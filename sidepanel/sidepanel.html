@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Translator Panel</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <header>
+        <h1>🤖 AI Translator & Assistant</h1>
+    </header>
+
+    <div class="tab-content-wrapper">
+        <!-- LIVE CONTROL ONLY -->
+        <div class="tab-panel active" id="panel-control">
+            <div class="control-section">
+                <button class="btn-primary" id="meetingBtn">Bắt đầu Live Translation</button>
+                <div id="captureStatus" class="capture-status" data-state="inactive">Chưa chạy.</div>
+                <button class="btn-small refresh-speech-btn" id="refreshSpeechBtn" type="button">Làm mới Speech credentials</button>
+            </div>
+
+            <h3 style="font-size: 13px; font-weight: 600; margin: 15px 0 8px 0; color: #94a3b8;">Hội thoại thời gian thực</h3>
+            <div class="chat-logs-container" id="chatLogs">
+                <div style="text-align: center; color: #64748b; font-size: 12px; margin-top: 20px;">
+                    Chưa có hội thoại nào diễn ra. Hãy bấm nút để bắt đầu Live Caption!
+                </div>
+            </div>
+
+            <h3 class="section-title">Tóm tắt gần nhất</h3>
+            <pre id="summaryOutput" class="summary-output">Chưa có tóm tắt.</pre>
+
+            <div class="history-header">
+                <h3 class="section-title">Lịch sử cuộc họp</h3>
+                <button id="clearHistoryBtn" class="btn-small">Xóa lịch sử</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>

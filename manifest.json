@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "AI Meeting Translator & Assistant",
+  "version": "1.1.1",
+  "description": "Real-time Vietnamese-English meeting captions, translation, and summaries for Google Meet, Zoom, and YouTube.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "tabCapture",
+    "sidePanel",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://openrouter.ai/*",
+    "https://gemini.google.com/*",
+    "https://speechs3proto2-pa.googleapis.com/*",
+    "https://meet.google.com/*",
+    "https://*.zoom.us/*",
+    "https://*.youtube.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "modules/stt-continuous.js",
+        "content/overlay.js",
+        "content/chat-automation.js"
+      ],
+      "css": ["content/overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content/speech-key-bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["modules/speech-key-extractor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
